@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 27% 6%;
+    --foreground: 180 100% 98%;
+
+    --card: 222 24% 9%;
+    --card-foreground: 180 100% 98%;
+
+    --popover: 222 24% 9%;
+    --popover-foreground: 180 100% 98%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 220 27% 6%;
+
+    --secondary: 200 100% 50%;
+    --secondary-foreground: 220 27% 6%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 200 20% 60%;
+
+    --accent: 160 100% 45%;
+    --accent-foreground: 220 27% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    /* Financial Design System */
+    --growth: 160 84% 39%;
+  }
+
+  .dark {
+    --background: 220 27% 6%;
+    --foreground: 180 100% 98%;
+
+    --card: 222 24% 9%;
+    --card-foreground: 180 100% 98%;
+
+    --popover: 222 24% 9%;
+    --popover-foreground: 180 100% 98%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 220 27% 6%;
+
+    --secondary: 200 100% 50%;
+    --secondary-foreground: 220 27% 6%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 200 20% 60%;
+
+    --accent: 160 100% 45%;
+    --accent-foreground: 220 27% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 160 84% 39%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(circle at 50% 0%, #112240 0%, #0a192f 100%);
+    min-height: 100vh;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+  }
+  
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-secondary {
+    box-shadow: var(--glow-secondary);
+  }
+}
